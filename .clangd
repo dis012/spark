@@ -1,0 +1,28 @@
+CompileFlags:
+  # Presets put builds in build/<preset>/, which clangd doesn't search by default.
+  CompilationDatabase: build/debug
+  # nvcc-only flags that clang doesn't understand.
+  Remove:
+    - --expt-relaxed-constexpr
+    - --extended-lambda
+    - --threads*
+    - -Xcompiler*
+    - --generate-code*
+    - -forward-unknown-to-host-compiler
+    - -arch*
+    - -rdc*
+    - --options-file
+    - -x
+    - cu
+  Add:
+    - --cuda-path=/usr/local/cuda
+    # clang may not officially support CUDA 13.3 yet; parse anyway.
+    - --no-cuda-version-check
+
+---
+# .cu files must be parsed in CUDA mode.
+If:
+  PathMatch: .*\.(cu|cuh)
+CompileFlags:
+  Add:
+    - -xcuda
